@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinFlow Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+
+  <!-- ✅ Add Bootstrap CSS here -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar shadow">
+      <div class="logo">
+        <svg width="100" height="40" viewBox="0 0 100 40">
+          <path d="M12,15 L30,15 L24,27 L12,27 Z" fill="#4270F4" />
+          <h2  style="color:#0D5DF6">Health specialist</h2>
+        </svg>
+      </div>
+
+      <div class="nav-menu">
+        <a href="{% url 'admin' %}" class="nav-item">
+          <i class="fas fa-home"></i>
+          <span>Home</span>
+        </a>
+       <a href="{% url 'admin_billing_list' %}" class="nav-item">
+          <i class="fas fa-user-circle"></i>
+          <span>Bills</span>
+        </a>
+        <a href="{% url 'facility_dashboard' %}" class="nav-item">
+          <i class="fas fa-wallet"></i>
+          <span>Facilities</span>
+        </a>
+        <a href="{% url 'admin_patients' %}" class="nav-item">
+          <i class="fas fa-user-circle"></i>
+          <span>Patients</span>
+        </a>
+        <a href="{% url 'admin_doctors' %}" class="nav-item">
+          <i class="fas fa-user-circle"></i>
+          <span>Doctors</span>
+        </a>
+
+        <a href="{% url  'admin_appointments' %}" class="nav-item">
+          <i class="fas fa-life-ring"></i>
+          <span>Appointments</span>
+        </a>
+        <a href="{% url 'logout' %}" class="nav-item">
+          <i class="fas fa-chart-line"></i>
+          <span>Logout</span>
+        </a>
+          <a href="{% url 'create_health_resource' %}" style="color:blue" class="nav-item">
+          <i class="fas fa-wallet"></i>
+          <span>Create health resource</span>
+        </a>
+
+      </div>
+
+    </div>
+
+
+         <div class="main-content">
+      <div class="header d-flex justify-content-center align-items-center">
+        <div class="welcome-section">
+          <h1 class="welcome-title d-flex justify-content-center">Doctors..</h1>
+        </div>
+         </div>
+
+
+
+           <div class="container mt-5 d-flex justify-content-center">
+  <div class="card" style="width: 10rem;">
+    <ul class="list-group list-group-flush shadow">
+      {% for doc in doctors %}
+      <li class="list-group-item"><a style="text-decoration: none;" href="{% url 'admin_doctor_detail' doc.id %}">{{ doc.name }}</a> </li>
+      {% empty %}
+      <li class="list-group-item text-muted">No doctors available</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+
+  </body>
+</html>
